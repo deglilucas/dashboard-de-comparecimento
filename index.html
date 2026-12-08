@@ -2912,8 +2912,28 @@ const HEADER_ALIASES_COMPARECIMENTO = {
   status: ["status da consulta","agendamento_status","status"],
   data_consulta: ["data da consulta","agendamento_data","data consulta","data_consulta"],
   tipo_agendamento: ["tipo de agendamento","tipo_agendamento","tipo agendamento"],
-  campanha: ["campanha","campanha de origem","origem"]
+  campanha: ["campanha","campanha de origem","origem"],
+  // só para detectar a mesma consulta repetida (uma linha por procedimento): ver dedupConsultas()
+  id_paciente: ["id paciente","id_paciente","paciente id","id do paciente"],
+  hora_consulta: ["hora da consulta","hora consulta","hora_consulta"]
 };
+
+// Exportações do Farol podem repetir a mesma consulta em mais de uma linha (uma por procedimento), ou trazer todos
+// os procedimentos mesclados numa célula só ("1: data - tipo - situação | 2: ..."), caso em que a consulta já vem
+// em uma linha. Para os dois formatos darem o MESMO resultado, linhas idênticas (paciente + data + hora + clínica +
+// especialidade + tipo + status) contam uma vez só. Sem a coluna de paciente nada é removido.
+function dedupConsultas(rows){
+  const vistos = new Set(), out = [];
+  let removidas = 0;
+  for (const r of rows){
+    const id = String(r.id_paciente == null ? "" : r.id_paciente).trim();
+    if (!id){ out.push(r); continue; }
+    const k = [id, r.data_consulta, r.hora_consulta, r.clinica, r.especialidade, r.tipo_agendamento, r.status].map(x => normKey(x).replace(/s+/g," ")).join("|");
+    if (vistos.has(k)){ removidas++; continue; }
+    vistos.add(k); out.push(r);
+  }
+  return {rows: out, removidas};
+}
 
 let COMPARECIMENTO_ROWS = null; // linhas canonicalizadas, sem filtro — cada aba filtra o que precisa
 // upload da planilha de comparecimento duplicado no final de 3 abas (Visão geral,
@@ -2946,9 +2966,12 @@ function handleComparecimentoFile(file){
 function applyComparecimentoRows(canonRows, fileName){
   const file = {name:fileName};
   {
+    const ded = dedupConsultas(canonRows);
+    canonRows = ded.rows;
     COMPARECIMENTO_ROWS = canonRows;
 
     const summaryParts = [];
+    if (ded.removidas) summaryParts.push(`${fmtInt(ded.removidas)} linha(s) repetida(s) da mesma consulta ignorada(s)`);
     let anyOk = false;
 
     // --- aba 1: comparecimento por clínica/especialidade ---
