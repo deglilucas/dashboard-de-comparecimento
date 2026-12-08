@@ -55,6 +55,8 @@ Cada linha é classificada pelo campo de status (`classifyStatus()`, case/acento
 
 ⚠️ **Ordem importa em `classifyStatus()`**: `NÃO COMPARECEU` contém a palavra "compareceu" como substring, então o teste de negação/falta tem que vir **antes** do teste de "compareceu" — senão todo "não compareceu" é lido como comparecimento (bug real, corrigido em 2026-08). Não reordenar essas checagens.
 
+**Exportação do Farol com "Procedimentos" mesclado** (consultas comparecidas/faltosas): traz a coluna `Procedimentos` com todos os procedimentos numa célula só (`1: data - tipo - situação | 2: ...`), uma linha por consulta. O painel **não usa** essa coluna nem as demais (paciente, telefone, médico etc.), então o resultado é o mesmo da exportação antiga. Para os dois formatos baterem mesmo que o arquivo antigo repita a consulta (uma linha por procedimento), `dedupConsultas()` ignora linhas idênticas em `Id paciente` + data + hora + clínica + especialidade + tipo + status e avisa no banner quantas ignorou; sem a coluna `Id paciente` nada é removido. Testes: `tests/formato-farol.test.js`.
+
 **Se aparecer um novo formato de planilha (qualquer aba)**: adicionar as novas variações de nome de coluna no `HEADER_ALIASES_*` correspondente, em vez de espalhar `.includes()` novo em cada função.
 
 ## Regras de negócio importantes (não óbvias pelo código)
