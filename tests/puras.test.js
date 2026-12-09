@@ -136,19 +136,36 @@ test("rankingClinicas: 10+ consultas ranqueadas; menos de 10 vão para o consoli
   const rec = (c, a, f, ag) => ({c: "SP - SAO PAULO - " + c, e: "CATARATA", a, f, ag});
   const r = j(`rankingClinicas(${JSON.stringify([rec("A", 20, 2, 0), rec("B", 10, 5, 2), rec("C", 5, 0, 0), rec("D", 6, 2, 0), rec("E", 4, 3, 0), rec("F", 0, 0, 3)])}, ["CATARATA", "RETINA"])`);
   assert.equal(r.length, 1);                                         // especialidade sem dados não aparece
-  assert.deepEqual(r[0].H.map(x => x.clinic), ["A", "B"]);           // A 90%, B 50% (12 consultas com o aguardando)
+  assert.deepEqual(r[0].H.map(x => x.clinic), ["A (SAO PAULO/SP)", "B (SAO PAULO/SP)"]);           // A 90%, B 50% (12 consultas com o aguardando)
   assert.equal(r[0].H[1].total, 12); assert.equal(r[0].H[1].ag, 2); assert.equal(r[0].H[1].comp, 5);
-  assert.deepEqual(r[0].good.map(x => x.clinic), ["C"]);             // 100%
-  assert.deepEqual(r[0].warn.map(x => x.clinic), ["D"]);             // 66,7%
-  assert.deepEqual(r[0].bad.map(x => x.clinic), ["E"]);              // 25%
+  assert.deepEqual(r[0].good.map(x => x.clinic), ["C (SAO PAULO/SP)"]);             // 100%
+  assert.deepEqual(r[0].warn.map(x => x.clinic), ["D (SAO PAULO/SP)"]);             // 66,7%
+  assert.deepEqual(r[0].bad.map(x => x.clinic), ["E (SAO PAULO/SP)"]);              // 25%
   assert.deepEqual([r[0].tot.comp, r[0].tot.falt, r[0].tot.ag, r[0].tot.total], [33, 12, 5, 50]);   // consolidado da especialidade soma todas as clínicas
-  assert.deepEqual(r[0].sem.map(x => x.clinic), ["F"]);              // só aguardando retorno: sem % ainda
+  assert.deepEqual(r[0].sem.map(x => x.clinic), ["F (SAO PAULO/SP)"]);              // só aguardando retorno: sem % ainda
 });
 
-test("cleanName: nome repetido em cidades diferentes ganha cidade/UF; nome único fica limpo", () => {
-  avaliar(`CLINICA_RECORDS=[{c:"SP - SAO PAULO - HOSP",e:"CATARATA",a:1,f:0,ag:0},{c:"RJ - NITEROI - HOSP",e:"CATARATA",a:1,f:0,ag:0},{c:"SP - SAO PAULO - CCO",e:"CATARATA",a:1,f:0,ag:0}]`);
+test("cleanName: sempre nome + cidade/UF; unidade sem região, com o mesmo nome em outra com região, avisa", () => {
+  avaliar(`CLINICA_RECORDS=[{c:"SP - SAO PAULO - HOSP",e:"CATARATA",a:1,f:0,ag:0},{c:"RJ - NITEROI - HOSP",e:"CATARATA",a:1,f:0,ag:0},{c:"SP - SAO PAULO - CCO",e:"CATARATA",a:1,f:0,ag:0},{c:"INSTITUTO VER",e:"CATARATA",a:1,f:0,ag:0},{c:"SP - SANTOS - INSTITUTO VER",e:"CATARATA",a:1,f:0,ag:0},{c:"ABC",e:"CATARATA",a:1,f:0,ag:0}]`);
   assert.equal(avaliar('cleanName("SP - SAO PAULO - HOSP")'), "HOSP (SAO PAULO/SP)");
   assert.equal(avaliar('cleanName("RJ - NITEROI - HOSP")'), "HOSP (NITEROI/RJ)");
-  assert.equal(avaliar('cleanName("SP - SAO PAULO - CCO")'), "CCO");
+  assert.equal(avaliar('cleanName("SP - SAO PAULO - CCO")'), "CCO (SAO PAULO/SP)");   // mesmo sem repetição, mostra a região
+  assert.equal(avaliar('cleanName("SP - SANTOS - INSTITUTO VER")'), "INSTITUTO VER (SANTOS/SP)");
+  assert.equal(avaliar('cleanName("INSTITUTO VER")'), "INSTITUTO VER (sem região)");   // sem região, mas há o mesmo nome com região
+  assert.equal(avaliar('cleanName("ABC")'), "ABC");                                       // sem região em lugar nenhum: nada a avisar
   avaliar(`CLINICA_RECORDS=[]`);
+});
+
+test("mediana por especialidade: só clínica com 10+ consultas na especialidade vira destaque; o resto vai para o menu", () => {
+  const recs = [{c:"SP - SAO PAULO - A", e:"CATARATA", a:10, f:2, ag:0}, {c:"SP - SAO PAULO - B", e:"CATARATA", a:3, f:0, ag:2}, {c:"SP - SAO PAULO - C", e:"CATARATA", a:4, f:0, ag:0}, {c:"SP - SAO PAULO - B", e:"REFRATIVA", a:40, f:0, ag:0}];
+  const combos = [["SP - SAO PAULO - A","CATARATA",30],["SP - SAO PAULO - B","CATARATA",5],["SP - SAO PAULO - C","CATARATA",200],["SP - SAO PAULO - D","CATARATA",9],["SP - SAO PAULO - B","REFRATIVA",12]]
+    .map(([clinica, especialidade, dias]) => ({clinica, especialidade, dias, sla:{tier: dias <= 21 ? "good" : (dias < 41 ? "warn" : "bad")}}));
+  const g = j(`medianaPorEspecialidade(${JSON.stringify(combos)}, volClinicaEsp(${JSON.stringify(recs)}), ["CATARATA","REFRATIVA","RETINA"], 10)`);
+  assert.equal(g.length, 2);                                                              // especialidade sem clínica não aparece
+  assert.deepEqual(g[0].R.map(x => x.clinica), ["SP - SAO PAULO - A"]);                  // A: 12 consultas; B: 5 (3 + 2 aguardando), C: 4, D: sem registro
+  assert.deepEqual(g[0].L.map(x => x.clinica), ["SP - SAO PAULO - B", "SP - SAO PAULO - D", "SP - SAO PAULO - C"]);   // por dias: 5, 9, 200
+  assert.equal(g[0].crit.length, 1); assert.equal(g[0].A.length, 4);                     // a barra de faixas conta todas as clínicas
+  assert.deepEqual(g[1].R.map(x => x.clinica), ["SP - SAO PAULO - B"]);                  // o volume é por especialidade: B tem 40 em Refrativa
+  const sem = j(`medianaPorEspecialidade(${JSON.stringify(combos)}, null, ["CATARATA"], 10)`);
+  assert.equal(sem[0].R.length, 4); assert.equal(sem[0].L.length, 0);                    // sem comparecimento carregado, todas entram
 });

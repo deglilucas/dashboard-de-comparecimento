@@ -480,6 +480,30 @@ body.on-sintese .toolbar{display:none}
 .infog .i-ac-steps > *,.infog .i-g > *,.infog .i-sem > *,.infog .i-kpis > *,.infog .i-trio > *,.infog .i-brow > *{min-width:0}   /* sem isto uma coluna 1fr não encolhe e o conteúdo vaza da página */
 .i-brow{display:grid;grid-template-columns:260px 1fr 62px;align-items:center;gap:10px;margin-bottom:10px}
 .i-bl{font-size:14px;line-height:1.2;color:var(--c-body)}
+.i-bn{display:block;font-size:12px;font-weight:500;color:var(--c-muted);margin-top:1px}   /* nº de consultas ao lado de cada barra por especialidade/tipo */
+.i-brow-d{grid-template-columns:260px 1fr 88px}   /* valor em dias ("128,0 dias") precisa de mais largura que um % */
+.i-orig{margin-top:18px;padding-top:12px;border-top:1px solid var(--c-line);font-size:14px;line-height:2;color:var(--c-body)}
+.i-orig-h{color:var(--c-navy);margin-right:4px}
+.i-oc{display:inline-block;margin:0 6px 4px 0;padding:2px 10px;border-radius:99px;background:var(--c-neu-bg);color:var(--c-body);line-height:1.5;white-space:nowrap}
+.i-oc b{color:var(--c-navy)}
+.i-ocr{display:none}
+.i-all-open .i-ocr{display:contents}   /* PDF/PNG: as origens do fim da lista saem como as demais */
+.i-all-open .i-orig-m{display:none}
+.i-orig-m{margin-top:0}
+.i-orig .i-pop{width:380px;bottom:auto;top:100%;left:auto;right:0;padding:6px 0 0;line-height:1.35}   /* abre para a esquerda: o "e mais" costuma ficar no fim da linha */
+.i-orig .i-pin,.i-orig .i-ph{display:block}
+.i-orig .i-pr{display:flex;justify-content:space-between;gap:10px;padding:4px 8px;font-size:13.5px;line-height:1.35}
+.i-orig .i-pr:nth-child(even){background:var(--c-page)}
+.i-orig .i-pr b{color:var(--c-navy);white-space:nowrap}
+.i-psr{display:grid;grid-template-columns:240px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:10px}
+.i-psb{height:28px;border-radius:8px}
+.i-psb div{font-size:13px}
+.i-rod{margin-top:14px}
+.i-rodx{display:none}
+.i-rod.open .i-rodx,.i-all-open .i-rodx{display:block}
+.i-othx{display:none;margin-top:10px}
+.i-oth{margin-top:14px}
+.i-oth.open .i-othx,.i-all-open .i-othx{display:block}
 .i-bt{height:14px;border-radius:99px;background:var(--c-line);position:relative}
 .i-bt i{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
 .i-bt u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--c-navy);opacity:.5}
@@ -505,9 +529,46 @@ body.on-sintese .toolbar{display:none}
 .i-li2 strong{display:block;font-size:16.5px;font-weight:700;color:var(--c-navy);line-height:1.2}
 .i-li2 span{display:block;font-size:15px;font-weight:600;color:var(--c-body);line-height:1.25;margin-top:1px}
 .i-li2 b{color:var(--tc);font-size:16px;white-space:nowrap}
-.i-fn{margin-top:14px;padding-top:12px;border-top:1px solid var(--c-line);font-size:14px;line-height:1.5;color:var(--c-body)}
-.i-fn p{margin:0 0 5px}
-.i-fn b{color:var(--c-navy)}
+/* notas (*1, *2…): cartões que abrem; "e mais N" abre uma janela com rolagem ao passar o mouse */
+.i-fn{margin-top:14px;display:flex;flex-direction:column;gap:10px}
+.i-fn-h{font-size:17px;font-weight:700;color:var(--c-navy);margin:0 2px}
+.i-nt{background:#fff;border-radius:16px}
+.i-nh{display:flex;align-items:center;gap:12px;padding:12px 14px;width:100%;border:none;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.i-nb{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--tb);color:var(--tc);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.i-nm{flex:1;min-width:0;display:block}
+.i-nm .a{display:block;font-size:15px;font-weight:700;color:var(--c-navy);line-height:1.3}
+.i-nm .pv{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.i-nch{display:block;border-radius:12px;padding:5px 11px;line-height:1.25;background:var(--tb);color:var(--tc)}
+.i-nch b{display:block;font-size:13px;font-weight:700}
+.i-nch span{display:block;font-size:12px;font-weight:600}
+.i-nch.m{align-self:center;border-radius:99px;background:var(--c-page);color:var(--c-muted);font-size:13px;font-weight:700;padding:3px 10px}
+.i-ncnt{flex:0 0 auto;text-align:center;min-width:60px;color:var(--tc)}
+.i-ncnt b{display:block;font-size:24px;font-weight:700;line-height:1}
+.i-ncnt span{display:block;font-size:11.5px;color:var(--c-muted);margin-top:2px}
+.i-nchev{flex:0 0 auto;font-size:15px;color:var(--c-muted);transition:transform .2s}
+.i-nt.open .i-nchev{transform:rotate(180deg)}
+.i-nx{display:none;padding:2px 14px 14px;border-top:1px solid var(--c-line)}
+.i-nt.open .i-nx,.i-all-open .i-nx{display:block}
+.i-ng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin-top:10px}
+.i-ni{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:10px;background:var(--c-page)}
+.i-ni b{display:block;font-size:13.5px;color:var(--c-navy)}
+.i-ni span{display:block;font-size:12.5px;color:var(--c-muted)}
+.i-ni em{font-style:normal;font-weight:700;font-size:14.5px;white-space:nowrap;color:var(--tc)}
+.i-mw{position:relative;display:inline-block;margin-top:8px}
+.i-mbtn{border:none;background:none;font:inherit;font-size:13.5px;color:var(--c-blue);cursor:pointer;padding:2px 0;text-decoration:underline dotted;text-underline-offset:3px}
+.i-pop{display:none;position:absolute;left:0;bottom:100%;padding-bottom:6px;z-index:5;width:440px}
+.i-mw:hover .i-pop,.i-mw.on .i-pop{display:block}
+.i-pin{background:#fff;border:1px solid #D5DEE8;border-radius:12px;max-height:230px;overflow-y:auto;padding:6px;box-shadow:0 6px 18px rgba(32,59,90,.15)}
+.i-ph{font-size:12.5px;color:var(--c-muted);padding:4px 8px 6px;position:sticky;top:-6px;background:#fff}
+.i-pin .i-ni{border-radius:8px}
+.i-all-open .i-nchev,.i-all-open .i-pop{display:none}
+.i-all-open .i-mbtn{text-decoration:none;color:var(--c-muted);cursor:default}
+.i-all-open .i-nh{cursor:default}
+.i-gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.i-gl > div{background:#fff;border-radius:14px;padding:10px 13px}
+.i-gl b{display:block;font-size:14.5px;color:var(--c-navy)}
+.i-gl span{display:block;font-size:13px;line-height:1.4;color:var(--c-muted);margin-top:2px}
+.i-gl .w{grid-column:1/-1}
 .i-sup{font-size:.72em;font-weight:700;vertical-align:super;line-height:0;margin-left:2px;color:var(--c-navy)}
 .i-per{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.2);font-size:14.5px;font-weight:600}
 .i-cols{display:flex;align-items:flex-end;gap:10px;height:158px}
@@ -519,6 +580,7 @@ body.on-sintese .toolbar{display:none}
 .i-mini-it{display:flex;align-items:center;gap:12px}
 .i-mini-t{font-size:14px;line-height:1.35}
 .i-mini-t b{display:block;font-size:15px;color:var(--c-navy)}
+.i-mini-t strong{color:var(--c-navy)}
 .i-sem{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .i-sem-c{border-radius:22px;background:var(--tb);padding:18px 18px 12px}
 .i-sem-h{font-size:20px;font-weight:700;color:var(--tc);margin-bottom:11px}
@@ -1416,24 +1478,26 @@ function faixasClinicaEspecialidade(pool){
   };
 }
 const sumBucket = p => ({good:"g", warn:"w", bad:"b"})[statusOf(p)];
-/* Nome da clínica para exibir. Unidades diferentes podem ter o mesmo nome em cidades diferentes (ex.: HOSP, HOLHOS, INSTITUTO VER):
-   quando isso acontece nos dados carregados, o nome ganha a cidade e o estado entre parênteses, para não confundir na apresentação. */
-let _repetidosFonte = null, _repetidos = new Set();
-function nomesRepetidos(){
+/* Nome da clínica para exibir: sempre nome + região ("NOME (CIDADE/UF)") quando o dado traz UF e cidade. Assim unidades de mesmo nome
+   (ex.: HOSP, HOLHOS, INSTITUTO VER) se diferenciam sempre, inclusive clínicas futuras, sem depender de detectar repetição.
+   Se uma unidade vem SEM região mas o mesmo nome aparece com região em outra linha dos dados, ela sai como "NOME (sem região)",
+   para o problema ficar visível em vez de parecer a mesma clínica. */
+let _regiaoFonte = null, _comRegiao = new Set();
+function nomesComRegiao(){
   const fontes = [CLINICA_RECORDS, cancelamentoData && cancelamentoData.byClinica, MEDIANA_RECORDS];
-  if (_repetidosFonte && fontes.every((f,i) => f === _repetidosFonte[i])) return _repetidos;
-  const completos = new Map();   // nome (sem UF e cidade) -> conjunto de nomes completos
-  const add = c => { if (c == null || !String(c).trim()) return; const p = parseClinic(String(c)); if (!p.cidade) return; const k = p.nome.trim().toUpperCase(); if (!completos.has(k)) completos.set(k, new Set()); completos.get(k).add(String(c).trim().toUpperCase()); };
+  if (_regiaoFonte && fontes.every((f,i) => f === _regiaoFonte[i])) return _comRegiao;
+  const set = new Set();   // nomes (sem UF e cidade) que aparecem com região em algum lugar dos dados
+  const add = c => { if (c == null || !String(c).trim()) return; const p = parseClinic(String(c)); if (p.cidade) set.add(p.nome.trim().toUpperCase()); };
   (CLINICA_RECORDS || []).forEach(r => add(r.c));
   if (cancelamentoData && cancelamentoData.byClinica) for (const k of cancelamentoData.byClinica.keys()) add(k);
   (MEDIANA_RECORDS || []).forEach(r => add(r.clinica));
-  _repetidos = new Set([...completos].filter(([,v]) => v.size > 1).map(([k]) => k));
-  _repetidosFonte = fontes;
-  return _repetidos;
+  _comRegiao = set; _regiaoFonte = fontes;
+  return _comRegiao;
 }
 function cleanName(c){
   const p = parseClinic(c);
-  return p.cidade && nomesRepetidos().has(p.nome.trim().toUpperCase()) ? `${p.nome} (${p.cidade}${p.uf ? "/" + p.uf : ""})` : p.nome;
+  if (p.cidade) return `${p.nome} (${p.cidade}${p.uf ? "/" + p.uf : ""})`;
+  return nomesComRegiao().has(p.nome.trim().toUpperCase()) ? `${p.nome} (sem região)` : p.nome;
 }
 
 function summaryVisaoGeral(){
@@ -1445,22 +1509,24 @@ function summaryVisaoGeral(){
     o[sumBucket(p)].push(`Comparecimento geral de ${fmtPct(p)} em ${fmtInt(sc.total)} consultas`);
     if (sc.ag) o.w.push(`${fmtInt(sc.ag)} consultas aguardando retorno: o % pode ficar entre ${fmtPct(sc.worst)} e ${fmtPct(sc.best)}`);
     if (d.faltou && p < META_COMP_BOM) o[sumBucket(p)].push(`${fmtInt(d.faltou)} faltas (${fmtPct(100-p)} das consultas com desfecho)`);
-    const tipos = [...d.byTipo.entries()].map(([k,v]) => ({k, den:v.compareceu+v.faltou, p:(v.compareceu+v.faltou)>0 ? v.compareceu/(v.compareceu+v.faltou)*100 : 0})).filter(t=>t.den>=10).sort((a,b)=>b.p-a.p);
+    const nCons = n => `${fmtInt(n)} ${plural(n,"consulta","consultas")}`;   // tipo e especialidade somam todas as clínicas: entram todos, com o nº de consultas na frase
+    const tipos = [...d.byTipo.entries()].map(([k,v]) => ({k, den:v.compareceu+v.faltou, tot:v.compareceu+v.faltou+v.aguardando, p:(v.compareceu+v.faltou)>0 ? v.compareceu/(v.compareceu+v.faltou)*100 : 0})).filter(t=>t.den>0).sort((a,b)=>b.p-a.p);
     if (tipos.length > 1){
       const best = tipos[0], worst = tipos[tipos.length-1];
-      if (best.p >= META_COMP_BOM) o.g.push(`Benchmark de comparecimento por tipo de agendamento: ${prettyName(best.k)} (${fmtPct(best.p)})`);
-      if (worst.p < META_COMP_BOM) o[sumBucket(worst.p)==="b"?"b":"w"].push(`Tipo de agendamento com menor comparecimento: ${prettyName(worst.k)} (${fmtPct(worst.p)})`);
+      if (best.p >= META_COMP_BOM) o.g.push(`Benchmark de comparecimento por tipo de agendamento: ${prettyName(best.k)} (${fmtPct(best.p)}, ${nCons(best.tot)})`);
+      if (worst.p < META_COMP_BOM) o[sumBucket(worst.p)==="b"?"b":"w"].push(`Tipo de agendamento com menor comparecimento: ${prettyName(worst.k)} (${fmtPct(worst.p)}, ${nCons(worst.tot)})`);
     }
   }
   if (especialidadeData){
     const rows = DEFAULT_RANKING_SPECS.filter(s=>especialidadeData.has(s)).map(s => {
       const d = especialidadeData.get(s), den = d.compareceu + d.faltou;
       return {s, den, tot:den + d.aguardando, p: den>0 ? d.compareceu/den*100 : 0};
-    }).filter(r=>r.den>0 && r.tot >= HIGH_VOLUME_MIN).sort((a,b)=>b.p-a.p);   // benchmark: só com 10+ consultas
+    }).filter(r=>r.den>0).sort((a,b)=>b.p-a.p);   // consolidado (soma todas as clínicas): entra tudo, com o nº de consultas na frase
     if (rows.length > 1){
       const best = rows[0], worst = rows[rows.length-1];
-      if (best.p >= META_COMP_BOM) o.g.push(`Benchmark de comparecimento entre as especialidades primárias: ${prettyName(best.s)} (${fmtPct(best.p)})`);
-      o[sumBucket(worst.p)==="g"?"w":sumBucket(worst.p)].push(`Especialidade primária com menor comparecimento: ${prettyName(worst.s)} (${fmtPct(worst.p)})`);
+      const nCons = n => `${fmtInt(n)} ${plural(n,"consulta","consultas")}`;
+      if (best.p >= META_COMP_BOM) o.g.push(`Benchmark de comparecimento entre as especialidades primárias: ${prettyName(best.s)} (${fmtPct(best.p)}, ${nCons(best.tot)})`);
+      o[sumBucket(worst.p)==="g"?"w":sumBucket(worst.p)].push(`Especialidade primária com menor comparecimento: ${prettyName(worst.s)} (${fmtPct(worst.p)}, ${nCons(worst.tot)})`);
     }
   }
   if (cancelamentoData){
@@ -1470,7 +1536,8 @@ function summaryVisaoGeral(){
   }
   if (recuperacaoRows && recuperacaoRows.length){
     const last = recuperacaoRows[recuperacaoRows.length-1];
-    o.w.push(canc(`Recuperação pós-cancelamento em ${iMonth(last.mes)}: ${fmtPct(toPctValue(last.pct_conversao))} dos cancelamentos foram reagendados e convertidos e ${fmtPct(toPctValue(last.pct_perdidos))} foram perdidos (sem novo agendamento)`));
+    const dRec = recDetalhe(last, toPctValue(last.pct_conversao)), perdTxt = dRec.perd !== null ? ` (${fmtInt(dRec.perd)})` : "", convTxt = dRec.conv !== null ? ` (${fmtInt(dRec.conv)})` : "";
+    o.w.push(canc(`Recuperação pós-cancelamento em ${iMonth(last.mes)}: ${fmtPct(toPctValue(last.pct_conversao))}${convTxt} dos ${dRec.base === "pedidos" ? "pedidos de reagendamento" : "cancelamentos"} viraram novo agendamento e ${fmtPct(toPctValue(last.pct_perdidos))}${perdTxt} dos cancelamentos foram perdidos (cancelaram por outros motivos e não agendaram mais)`));
   }
   return o;
 }
@@ -1489,12 +1556,13 @@ function summaryComparecimento(){
   if (good.length) o.g.push(`Benchmark de comparecimento por clínica e especialidade: ${list(good)}`);
   if (warn.length) o.w.push(note(`${warn.length} ${plural(warn.length,"combinação","combinações")} de clínica e especialidade com comparecimento entre 60% e 69%`, `Combinações entre 60% e 69%`, warn), `Mais próximas de 60%: ${list(warn)}`);
   if (bad.length) o.b.push(note(`${bad.length} ${plural(bad.length,"combinação","combinações")} de clínica e especialidade com comparecimento abaixo de 60%`, `Combinações abaixo de 60%`, bad), `Menores comparecimentos: ${list(bad)}`);
-  const bySpec = [...CLINICA_BY_SPEC.entries()].map(([s,rows]) => ({s, st:specStats(rows)})).filter(x=>x.st.a>=HIGH_VOLUME_MIN);
+  const bySpec = [...CLINICA_BY_SPEC.entries()].map(([s,rows]) => ({s, st:specStats(rows)})).filter(x=>x.st.a>0);   // consolidado: entra todo mundo, com o nº de consultas na frase
   if (bySpec.length > 1){
     bySpec.sort((a,b)=>a.st.p-b.st.p);
     const w = bySpec[0], bst = bySpec[bySpec.length-1];
-    o[sumBucket(w.st.p)==="g"?"w":sumBucket(w.st.p)].push(`Menor comparecimento entre todas as especialidades: ${prettyName(w.s)} (${fmtPct(w.st.p)})`);
-    if (bst.st.p >= META_COMP_BOM) o.g.push(`Benchmark de comparecimento entre todas as especialidades: ${prettyName(bst.s)} (${fmtPct(bst.st.p)})`);
+    const nCons = st => `${fmtInt(st.total)} ${plural(st.total,"consulta","consultas")}`;
+    o[sumBucket(w.st.p)==="g"?"w":sumBucket(w.st.p)].push(`Menor comparecimento entre todas as especialidades: ${prettyName(w.s)} (${fmtPct(w.st.p)}, ${nCons(w.st)})`);
+    if (bst.st.p >= META_COMP_BOM) o.g.push(`Benchmark de comparecimento entre todas as especialidades: ${prettyName(bst.s)} (${fmtPct(bst.st.p)}, ${nCons(bst.st)})`);
   }
   return o;
 }
@@ -1577,7 +1645,7 @@ function buildSummaryHtml(){
       <div><div class="sum-title">Síntese do período</div>
       <div class="sum-date">Painel de CX · gerado em ${new Date().toLocaleDateString("pt-BR")}</div></div></div>
     <div class="sum-grid" style="grid-template-columns:repeat(${cols.length},1fr)">${cols.join("")}</div>
-    <div class="sum-foot"><span>Comparecimento: verde a partir de 70%, amarelo de 60% a 69%, vermelho abaixo de 60%. Rankings de comparecimento: só quem tem ${HIGH_VOLUME_MIN}+ consultas. Mediana avaliada no trimestre mais recente, contra a meta de dias de cada especialidade.</span></div>`;
+    <div class="sum-foot"><span>Comparecimento: verde a partir de 70%, amarelo de 60% a 69%, vermelho abaixo de 60%. Rankings por clínica: só quem tem ${HIGH_VOLUME_MIN}+ consultas. Especialidade e tipo de agendamento somam todas as clínicas e mostram o nº de consultas. Mediana avaliada no trimestre mais recente, contra a meta de dias de cada especialidade.</span></div>`;
 }
 
 function prepareExportAll(summaryOnly){
@@ -1662,11 +1730,24 @@ const recConvTone = p => p >= REC_CONV.green ? "good" : (p >= REC_CONV.red ? "wa
 const recPerdTone = p => p >= REC_PERD.red ? "bad" : (p >= REC_PERD.green ? "warn" : "good");
 const toneColor = t => t==="good" ? IC.ok : (t==="warn" ? IC.warn : (t==="bad" ? IC.bad : IC.blue));
 const fmtDelta = (n, unit) => (n>=0?"+":"−") + Math.abs(n).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}) + " " + unit;
+/* Recuperação pós-cancelamento: números da linha mais recente + sobre quem é o % de conversão.
+   O % vem da planilha; aqui só se confere se bate com convertidos ÷ cancelamentos com reagendamento (base "pedidos")
+   ou convertidos ÷ total de cancelamentos (base "cancelamentos"), para o texto nunca afirmar uma base errada. */
+function recDetalhe(r, cp){
+  const n = k => (r && r[k] !== undefined && r[k] !== "" && r[k] !== null && !isNaN(toNum(r[k]))) ? toNum(r[k]) : null;
+  const tot = n("total"), perd = n("perdidos"), com = n("com_reagendamento"), conv = n("convertidos");
+  let base = null;
+  if (conv !== null && cp !== null && cp !== undefined){
+    if (com > 0 && Math.abs(conv/com*100 - cp) <= 0.6) base = "pedidos";
+    else if (tot > 0 && Math.abs(conv/tot*100 - cp) <= 0.6) base = "cancelamentos";
+  }
+  return {tot, perd, com, conv, base};
+}
 // texto com os números de cenário/variação coloridos: queda em vermelho, alta em verde
 function iRich(s){
   return escapeHtml(s)
     .replace(/((?:pode ficar|fica) entre )(\d[\d.,]*%)( e )(\d[\d.,]*%)/g, (m,a,lo,b,hi) => `${a}<b style="color:${IC.bad}">${lo}</b>${b}<b style="color:${IC.ok}">${hi}</b>`)
-    .replace(/(Recuperação pós-cancelamento em [^:]+: )(\d[\d.,]*%)( dos cancelamentos foram reagendados e convertidos e )(\d[\d.,]*%)/g, (m,a,cv,b,pd) =>   // faixas de REC_CONV / REC_PERD
+    .replace(/(Recuperação pós-cancelamento em [^:]+: )(\d[\d.,]*%)( (?:\([\d.]+\) )?dos (?:pedidos de reagendamento|cancelamentos) viraram novo agendamento e )(\d[\d.,]*%)/g, (m,a,cv,b,pd) =>   // faixas de REC_CONV / REC_PERD
       `${a}<b style="color:${toneColor(recConvTone(toNum(cv)))}">${cv}</b>${b}<b style="color:${toneColor(recPerdTone(toNum(pd)))}">${pd}</b>`)
     .replace(/([+−])(\d[\d.,]* p\.p\.)/g, (m,sg,rest) => `<b style="color:${sg==="+"?IC.ok:IC.bad}">${sg}${rest}</b>`)
     .replace(/(Mediana geral[^(]*\()([+−])(\d[\d.,]*%)/g, (m,a,sg,rest) => `${a}<b style="color:${sg==="+"?IC.bad:IC.ok}">${sg}${rest}</b>`)   // mediana: mais dias = pior
@@ -1689,9 +1770,9 @@ function iDonutBlock(center, segs, size, stroke){
   return `<div class="i-donut" style="width:${size}px;height:${size}px">${iDonut(segs,size,stroke)}<div class="i-donut-c">${center}</div></div>`;
 }
 const iPctDonut = (p, color, size, stroke, center) => iDonutBlock(center, [{v:Math.max(0,Math.min(100,p)),color},{v:Math.max(0,100-p),color:"transparent"}], size, stroke);
-function iBar(label, v, text, color, mark){
+function iBar(label, v, text, color, mark, sub){   // sub: texto pequeno sob o rótulo (ex.: "2 consultas")
   const w = Math.max(1, Math.min(100, v)).toFixed(1);
-  return `<div class="i-brow"><div class="i-bl">${escapeHtml(label)}</div><div class="i-bt"><i style="width:${w}%;background:${color}"></i>${mark!=null?`<u style="left:${mark}%"></u>`:""}</div><div class="i-bv" style="color:${color}">${text}</div></div>`;
+  return `<div class="i-brow"><div class="i-bl">${escapeHtml(label)}${sub ? `<span class="i-bn">${escapeHtml(sub)}</span>` : ""}</div><div class="i-bt"><i style="width:${w}%;background:${color}"></i>${mark!=null?`<u style="left:${mark}%"></u>`:""}</div><div class="i-bv" style="color:${color}">${text}</div></div>`;
 }
 function iStack(segs){   // segs: [{v, color, label, text?, lt?}]
   const on = segs.filter(s => s.v > 0);
@@ -1742,20 +1823,25 @@ function infoSecComparecimento(){
 
   // por especialidade: as primárias + as extras que o usuário marcou no filtro (mesmo estado do ranking da Visão geral)
   const specKeys = DEFAULT_RANKING_SPECS.concat([...especialidadeExtraSelected].filter(s => !DEFAULT_RANKING_SPECS.includes(s)));
-  let specs = [];
-  if (especialidadeData){
-    specs = specKeys.filter(s => especialidadeData.has(s)).map(s => { const d = especialidadeData.get(s), dn = d.compareceu + d.faltou; return {label:prettyName(s), p:dn>0 ? d.compareceu/dn*100 : 0, dn, tot:dn + d.aguardando}; });
-  } else if (CLINICA_BY_SPEC.size){
-    specs = specKeys.filter(s => CLINICA_BY_SPEC.has(s)).map(s => { const st = specStats(CLINICA_BY_SPEC.get(s)); return {label:prettyName(s), p:st.p, dn:st.a, tot:st.total}; });
-  }
-  // ranking só com quem tem volume para servir de benchmark: pelo menos HIGH_VOLUME_MIN (10) consultas
-  specs = specs.filter(r => r.dn > 0 && r.tot >= HIGH_VOLUME_MIN).sort((a,b) => b.p-a.p);
-  const tipos = comparecimentoData ? [...comparecimentoData.byTipo.entries()].map(([k,v]) => { const dn = v.compareceu + v.faltou; return {label:prettyName(k), p:dn>0 ? v.compareceu/dn*100 : 0, dn, tot:dn + v.aguardando}; }).filter(r => r.dn > 0 && r.tot >= HIGH_VOLUME_MIN).sort((a,b) => b.p-a.p).slice(0,4) : [];
+  // especialidade e tipo são consolidados (somam todas as clínicas): entram todos, com o nº de consultas ao lado da barra, sem corte de volume
+  const specRows = keys => {
+    let rows = [];
+    if (especialidadeData){
+      rows = keys.filter(s => especialidadeData.has(s)).map(s => { const d = especialidadeData.get(s), dn = d.compareceu + d.faltou; return {label:prettyName(s), p:dn>0 ? d.compareceu/dn*100 : 0, dn, tot:dn + d.aguardando}; });
+    } else if (CLINICA_BY_SPEC.size){
+      rows = keys.filter(s => CLINICA_BY_SPEC.has(s)).map(s => { const st = specStats(CLINICA_BY_SPEC.get(s)); return {label:prettyName(s), p:st.p, dn:st.a, tot:st.total}; });
+    }
+    return rows.filter(r => r.dn > 0).sort((a,b) => b.p-a.p);
+  };
+  const specs = specRows(specKeys);
+  const otherKeys = [...(especialidadeData ? especialidadeData.keys() : CLINICA_BY_SPEC.keys())].filter(s => !specKeys.includes(s));
+  const outras = specRows(otherKeys);
+  const tipos = comparecimentoData ? [...comparecimentoData.byTipo.entries()].map(([k,v]) => { const dn = v.compareceu + v.faltou; return {label:prettyName(k), p:dn>0 ? v.compareceu/dn*100 : 0, dn, tot:dn + v.aguardando}; }).filter(r => r.dn > 0).sort((a,b) => b.p-a.p).slice(0,6) : [];
   // status que o painel não conta como compareceu/faltou/aguardando (ex.: AGENDADO = consulta que ainda não aconteceu)
   const foraMap = new Map();
   if (comparecimentoData && COMPARECIMENTO_ROWS) COMPARECIMENTO_ROWS.forEach(r => { if (r.status === undefined || classifyStatus(r.status) !== "outro") return; const k = String(r.status).trim().toUpperCase() || "(vazio)"; foraMap.set(k, (foraMap.get(k)||0) + 1); });
   const foraTxt = [...foraMap].sort((a,b) => b[1]-a[1]).slice(0,3).map(([k,n]) => `${fmtInt(n)} com status ${escapeHtml(k)}`).join("; ");
-  const barsOf = rows => rows.map(r => iBar(r.label, r.p, fmtPct(r.p), toneColor(statusOf(r.p)), 70)).join("");
+  const barsOf = rows => rows.map(r => iBar(r.label, r.p, fmtPct(r.p), toneColor(statusOf(r.p)), 70, `${fmtInt(r.tot)} ${plural(r.tot,"consulta","consultas")}`)).join("");
 
   // clínica x especialidade (mesma regra do slide de síntese: alto volume quando existir)
   const all = CLINICA_RECORDS.filter(r => r.a > 0).map(r => ({p:pct(r.a,r.f), a:r.a, f:r.f, total:r.a+(r.ag||0), e:r.e, label:`${cleanName(r.c)} · ${prettyName(r.e)}`, spec:prettyName(r.e), clinic:cleanName(r.c)}));
@@ -1780,10 +1866,11 @@ function infoSecComparecimento(){
       ${sc.ag ? `<div class="i-note">Quando as ${fmtInt(sc.ag)} consultas aguardando retorno fecharem, o % pode ficar entre <b style="color:${IC.bad}">${fmtPct(sc.worst)}</b> e <b style="color:${IC.ok}">${fmtPct(sc.best)}</b>.</div>` : ""}
     </div>
     <div>
-      ${specs.length ? `<p class="i-sub">Por especialidade<span class="i-hint">a linha marca 70% · ${HIGH_VOLUME_MIN}+ consultas</span></p>${barsOf(specs)}` : ""}
-      ${tipos.length ? `<p class="i-sub" style="margin-top:${specs.length?18:0}px">Por tipo de agendamento<span class="i-hint">${HIGH_VOLUME_MIN}+ consultas</span></p>${barsOf(tipos)}` : ""}
+      ${specs.length ? `<p class="i-sub">Por especialidade<span class="i-hint">a linha marca 70% · somando todas as clínicas</span></p>${barsOf(specs)}` : ""}
+      ${tipos.length ? `<p class="i-sub" style="margin-top:${specs.length?18:0}px">Por tipo de agendamento<span class="i-hint">somando todas as clínicas</span></p>${barsOf(tipos)}` : ""}
     </div>
-  </div>${row2}`;
+  </div>${row2}` + (outras.length ? `<div class="i-oth"><button type="button" class="i-rkbtn" aria-expanded="false" data-n=" (${outras.length})" onclick="toggleInfoOth(this)">▸ Ver outras especialidades (${outras.length})</button>` +
+    `<div class="i-othx"><p class="i-sub">Outras especialidades<span class="i-hint">a linha marca 70% · somando todas as clínicas</span></p>${barsOf(outras)}</div></div>` : "");
 
   const actions = [];
   // quanto cada clínica "puxa para baixo": faltas acima do que haveria com 70% de comparecimento
@@ -1901,11 +1988,16 @@ function infoSecCancelamentos(){
   let recup = "";
   if (last){
     const mini = (p, tone, big, small) => { const color = toneColor(tone); return `<div class="i-mini-it">${iPctDonut(p, color, 92, 14, `<div class="i-dn" style="font-size:17px;color:${color}">${fmtPct(p)}</div>`)}<div class="i-mini-t"><b>${big}</b>${small}</div></div>`; };
-    const t = toNum(last.total);
+    const d = recDetalhe(last, cp), N = fmtInt;
+    const convSmall = d.conv === null ? "dos cancelamentos"
+      : d.base === "pedidos" ? `<strong>${N(d.conv)}</strong> de <strong>${N(d.com)}</strong> que pediram reagendamento viraram novo agendamento`
+      : d.base === "cancelamentos" ? `<strong>${N(d.conv)}</strong> de <strong>${N(d.tot)}</strong> cancelamentos viraram novo agendamento`
+      : `<strong>${N(d.conv)}</strong> reagendamentos convertidos`;
+    const perdSmall = d.perd === null ? "perdidos" : `<strong>${N(d.perd)}</strong> ${d.tot ? `de <strong>${N(d.tot)}</strong> cancelamentos ` : ""}perdidos`;
     recup = `<div${c?' style="margin-top:20px"':''}><p class="i-sub">Recuperação em ${escapeHtml(mes)}<span class="i-hint">o que aconteceu depois do cancelamento</span></p>
       <div class="i-mini">
-        ${cp!==null ? mini(cp, recConvTone(cp), "Reagendados e convertidos", t?`de ${fmtInt(t)} cancelamentos`:"dos cancelamentos") : ""}
-        ${pp!==null ? mini(pp, recPerdTone(pp), "Perdidos", "sem novo agendamento") : ""}
+        ${cp!==null ? mini(cp, recConvTone(cp), "Pediram reagendamento e reagendaram", convSmall) : ""}
+        ${pp!==null ? mini(pp, recPerdTone(pp), "Cancelaram por outros motivos e não agendaram mais", perdSmall) : ""}
       </div></div>`;
   }
   // um cartão por especialidade: as clínicas com mais cancelamentos (quantidade; a planilha não traz o total de agendamentos)
@@ -1957,7 +2049,10 @@ function infoSecCancelamentos(){
     const sev = (tc==="bad" || tp==="bad") ? 2 : ((tc==="warn" || tp==="warn") ? 1 : -1);
     if (sev >= 0) actions.push({theme:"Cancelamentos", owner:"CX", sev, impact:toNum(last.perdidos) || 0,
       title:"Recuperar os cancelamentos que ficaram sem novo agendamento",
-      why:`Em ${escapeHtml(mes)}: ${cp !== null ? `${cl(cp,tc)} dos cancelamentos foram reagendados e convertidos` : ""}${cp !== null && pp !== null ? " e " : ""}${pp !== null ? `${cl(pp,tp)} foram perdidos` : ""}.`,
+      why:(() => { const dr = recDetalhe(last, cp), N = fmtInt;   // contagens ao lado dos %, para a equipe checar o processo de reagendamento
+        const cTxt = cp === null ? "" : `${cl(cp,tc)} dos ${dr.base === "pedidos" ? "pedidos de reagendamento" : "cancelamentos"} viraram novo agendamento` + (dr.conv === null ? "" : dr.base === "pedidos" ? ` (${N(dr.conv)} de ${N(dr.com)})` : dr.base === "cancelamentos" ? ` (${N(dr.conv)} de ${N(dr.tot)})` : ` (${N(dr.conv)})`);
+        const pTxt = pp === null ? "" : `${cl(pp,tp)} dos cancelamentos foram perdidos, ou seja, cancelaram por outros motivos e não agendaram mais` + (dr.perd === null ? "" : ` (${N(dr.perd)}${dr.tot ? " de " + N(dr.tot) : ""})`);
+        return `Em ${escapeHtml(mes)}: ${cTxt}${cp !== null && pp !== null ? " e " : ""}${pTxt}.`; })(),
       curto:["CX reabordar os pacientes cujo cancelamento não gerou novo agendamento no mês."],
       medio:["Rever a abordagem de reconquista e acompanhar a conversão no mês seguinte."]});
   }
@@ -1966,15 +2061,45 @@ function infoSecCancelamentos(){
   return {
     title:"Principais motivos de cancelamento",
     when: c ? `Período: o da planilha de cancelamentos${last ? " · recuperação: " + mes : ""}` : `Período: recuperação de ${mes}`,
-    take: c ? `${fmtInt(c.total)} cancelamentos no período; ${fmtPct(share)} foram cancelados pela clínica (tombados).${last&&cp!==null?` Em ${mes}, ${fmtPct(cp)} dos cancelamentos foram reagendados e convertidos.`:""}`
-            : `Em ${mes}, ${cp!==null?fmtPct(cp)+" dos cancelamentos foram reagendados e convertidos":"veja a recuperação pós-cancelamento abaixo"}.`,
+    take: c ? `${fmtInt(c.total)} cancelamentos no período; ${fmtPct(share)} foram cancelados pela clínica (tombados).${last&&cp!==null?` Em ${mes}, ${fmtPct(cp)} dos ${recDetalhe(last, cp).base === "pedidos" ? "pedidos de reagendamento" : "cancelamentos"} viraram novo agendamento.`:""}`
+            : `Em ${mes}, ${cp!==null?fmtPct(cp)+" dos "+(recDetalhe(last, cp).base === "pedidos" ? "pedidos de reagendamento" : "cancelamentos")+" viraram novo agendamento":"veja a recuperação pós-cancelamento abaixo"}.`,
     body, actions,
     kpi: c ? {tone:"bad", label:"Cancelamentos", num:fmtInt(c.total), sub:(c.clinica ? `${fmtPct(share)} cancelados pela clínica (tombados)` : `${fmtInt(c.paciente)} pedidos pelo paciente`) + " · período da planilha de cancelamentos", chip:null}
-           : {tone:"neutral", label:"Reagendamentos convertidos", num:cp!==null?fmtPct(cp):"—", sub:`dos cancelamentos de ${mes}`, chip:null}
+           : {tone:"neutral", label:"Pediram reagendamento e reagendaram", num:cp!==null?fmtPct(cp):"—", sub:`${recDetalhe(last, cp).base === "pedidos" ? "dos pedidos de reagendamento" : "dos cancelamentos"} de ${mes}`, chip:null}
   };
 }
 
 /* ---- 3) Mediana cirúrgica ---- */
+/* ---- 3a) Mediana por especialidade: só clínicas "relevantes" entram nos destaques ----
+   Relevante = clínica com HIGH_VOLUME_MIN (10) ou mais consultas NAQUELA especialidade na planilha de comparecimento
+   (compareceram + faltaram + aguardando). Clínica que quase não atende a especialidade não vira benchmark nem "maior tempo".
+   A mediana não traz volume; por isso o volume vem do comparecimento, cruzando clínica + especialidade. */
+function volClinicaEsp(records){   // devolve (nome da clínica na mediana, especialidade) => nº de consultas no comparecimento
+  const nk = s => normKey(String(s == null ? "" : s)).replace(/\s+/g, " ");
+  const full = new Map(), byNome = new Map();
+  records.forEach(r => {
+    const t = (r.a || 0) + (r.ag || 0), e = String(r.e);
+    const kf = nk(r.c) + "|" + e; full.set(kf, (full.get(kf) || 0) + t);
+    const kn = nk(parseClinic(String(r.c)).nome) + "|" + e, o = byNome.get(kn) || {t:0, regs:new Set()};
+    o.t += t; o.regs.add(nk(r.c)); byNome.set(kn, o);
+  });
+  return (clinica, esp) => {
+    const kf = nk(clinica) + "|" + esp;
+    if (full.has(kf)) return full.get(kf);
+    const o = byNome.get(nk(parseClinic(String(clinica)).nome) + "|" + esp);   // mediana sem UF/cidade: só casa se houver uma única unidade com esse nome
+    return o && o.regs.size === 1 ? o.t : 0;
+  };
+}
+// Pura (testável): combos = [{clinica, especialidade, dias, sla}]; volFn pode ser null (sem comparecimento: todas entram)
+function medianaPorEspecialidade(combos, volFn, keys, minVol){
+  const cmp = (a,b) => a.dias - b.dias || String(a.clinica).localeCompare(String(b.clinica), "pt-BR");
+  return keys.filter(k => combos.some(c => c.especialidade === k)).map(k => {
+    const A = combos.filter(c => c.especialidade === k).map(c => ({...c, vol: volFn ? volFn(c.clinica, k) : null})).sort(cmp);
+    const R = volFn ? A.filter(c => c.vol >= minVol) : A, L = volFn ? A.filter(c => c.vol < minVol) : [];
+    const tier = t => A.filter(c => c.sla && c.sla.tier === t);
+    return {k, A, R, L, ok:tier("good"), mid:tier("warn"), crit:tier("bad"), sem:A.filter(c => !c.sla), med:median(A.map(c => c.dias))};
+  });
+}
 function infoSecMediana(){
   if (!MEDIANA_RECORDS.length) return null;
   const recs = getFilteredMedianaRecords();   // respeita os filtros de Especialidade/Clínica da aba Mediana
@@ -2011,16 +2136,34 @@ function infoSecMediana(){
   // um cartão por especialidade: menor tempo (benchmark) e maior tempo, sem repetir a mesma clínica dos dois lados
   const mKeys = [...new Set(combos.map(c => c.especialidade))].filter(k => fEsp.length || infoSpecKeys().includes(k)).sort((a,b) => specSortIndex(a) - specSortIndex(b) || a.localeCompare(b));
   const mRow = c => ({clinic:cleanName(c.clinica), text:fmtDias(c.dias) + " dias", tone:c.sla ? c.sla.tier : "neutral"});
-  const medAll = mKeys.map(k => combos.filter(c => c.especialidade === k).sort((a,b) => a.dias-b.dias));
-  const medSolo = medAll.filter(rs => rs.length < 2).map(rs => prettyName(rs[0].especialidade));
-  const medCards = medAll.filter(rs => rs.length >= 2).map(rs => { const n = rs.length;
-    return iSpecCard(prettyName(rs[0].especialidade), [
-      {label:"Benchmark (menor tempo)", rows:rs.slice(0, Math.min(INFO_SPEC_TOP, Math.ceil(n/2))).map(mRow), empty:""},
-      {label:"Maior tempo", rows:rs.slice(n - Math.min(INFO_SPEC_TOP, Math.floor(n/2))).reverse().map(mRow), empty:""}],
-      `\${n} clínicas na especialidade (todas entram: a planilha de mediana não traz volume de consultas)`); });
-  const medSpecHtml = `<div class="i-row2"><p class="i-sub">Benchmark por especialidade: clínicas com menor e maior tempo até a cirurgia<span class="i-hint">top ${INFO_SPEC_TOP} de cada lado · ${escapeHtml(tLabel)}</span></p>` +
-    (medCards.length ? iSpecGrid(medCards, 2) : `<div class="i-note">Nenhuma especialidade com 2 ou mais clínicas neste trimestre.</div>`) +
-    (medSolo.length ? `<div class="i-note">Sem cartão, por ter só 1 clínica no trimestre: ${escapeHtml(medSolo.join(", "))}.</div>` : "") + `</div>`;
+  // por especialidade: destaques só com clínicas relevantes (10+ consultas na especialidade, vindas do comparecimento); o resto fica no menu
+  const volFn = CLINICA_RECORDS.length ? volClinicaEsp(CLINICA_RECORDS) : null;
+  const groups = medianaPorEspecialidade(combos, volFn, mKeys, HIGH_VOLUME_MIN);
+  const nCl = n => `${fmtInt(n)} ${plural(n,"clínica","clínicas")}`;
+  const miniStack = g => g.ok.length + g.mid.length + g.crit.length
+    ? `<div class="i-stack i-psb">${[[g.ok.length,IC.ok],[g.mid.length,IC.warn],[g.crit.length,IC.bad]].filter(x => x[0] > 0).map(([v,c]) => `<div style="flex:${v};background:${c}">${fmtInt(v)}</div>`).join("")}</div>`
+    : `<div class="i-note" style="margin:0">sem meta definida (especialidade terciária)</div>`;
+  const perSpec = groups.length ? `<p class="i-sub" style="margin-top:18px">Por especialidade<span class="i-hint">mesmas cores · todas as clínicas da especialidade</span></p>` +
+    groups.map(g => `<div class="i-psr"><div class="i-bl">${escapeHtml(prettyName(g.k))}<span class="i-bn">${nCl(g.A.length)} · mediana ${fmtDias(g.med)} dias</span></div>${miniStack(g)}</div>`).join("") : "";
+  const rkRow = (c, g, mx) => { const sla = getMedianaSLA(g.k), tone = c.sla ? c.sla.tier : "neutral";
+    return iBar(c.clinic, c.dias/mx*100, fmtDias(c.dias) + " dias", toneColor(tone), sla && sla.metaMax/mx*100 <= 100 ? sla.metaMax/mx*100 : null, c.vol === null ? null : `${fmtInt(c.vol)} ${plural(c.vol,"consulta","consultas")} na especialidade`).replace('class="i-brow"', 'class="i-brow i-brow-d"'); };
+  const liM = c => `<li><b>${escapeHtml(c.clinic)}</b> - <b class="i-rkp" style="color:${toneColor(c.sla ? c.sla.tier : "neutral")}">${fmtDias(c.dias)} dias</b><span>${fmtInt(c.vol)} ${plural(c.vol,"consulta","consultas")} na especialidade</span></li>`;
+  const colM = (tone, label, rs) => rs.length ? `<div class="t-${tone}"><b class="i-rkc-h"><em>${rs.length}</em>${label}</b><ul>${rs.map(liM).join("")}</ul></div>` : "";
+  const medSpecHtml = groups.length ? `<div class="i-row2"><p class="i-sub">Benchmark por especialidade: clínicas com menor e maior tempo até a cirurgia<span class="i-hint">${volFn ? `só clínicas com ${HIGH_VOLUME_MIN}+ consultas na especialidade (planilha de comparecimento)` : "sem a planilha de comparecimento, todas as clínicas entram"} · top ${INFO_SPEC_TOP} de cada lado · ${escapeHtml(tLabel)}</span></p>` +
+    groups.map(g => {
+      const mapC = c => ({...c, clinic:cleanName(c.clinica)}), R = g.R.map(mapC), L = g.L.map(mapC), n = g.A.length, nR = R.length;
+      const mx = Math.max(...g.A.map(c => c.dias), 1);
+      const best = R.slice(0, Math.min(INFO_SPEC_TOP, Math.ceil(nR/2))), worst = R.slice(nR - Math.min(INFO_SPEC_TOP, Math.floor(nR/2))).reverse();
+      const medTier = (classifyMedianaSLA(g.med, g.k) || {tier:"neutral"}).tier;
+      const sub = (t, rs) => rs.length ? `<p class="i-spc-l" style="margin:8px 0 2px">${t}</p>${rs.map(c => rkRow(c, g, mx)).join("")}` : "";
+      const cons = L.length ? `<div class="i-rkc"><div class="i-rkc-t">Clínicas com menos de ${HIGH_VOLUME_MIN} consultas na especialidade: ${L.length}</div><div class="i-rkc-g">` +
+        colM("good","Dentro da meta",L.filter(c => c.sla && c.sla.tier==="good")) + colM("warn","Acima da meta",L.filter(c => c.sla && c.sla.tier==="warn")) + colM("bad","Crítico",L.filter(c => c.sla && c.sla.tier==="bad")) + colM("neutral","Sem meta definida",L.filter(c => !c.sla)) + `</div></div>` : "";
+      return `<div class="i-rk"><p class="i-sub">${escapeHtml(prettyName(g.k))}<span class="i-hint">${nR} de ${n} ${plural(n,"clínica","clínicas")} com ${HIGH_VOLUME_MIN}+ consultas · do menor para o maior tempo</span></p>` +
+        `<div class="i-rkt"><div class="i-rkt-h"><div><b style="color:${toneColor(medTier)}">${fmtDias(g.med)} dias</b>Mediana da especialidade</div><span>${nCl(n)} · barra: dentro, acima da meta e crítico</span></div>${miniStack(g)}</div>` +
+        (nR ? sub("Menor tempo (benchmark)", best) + sub("Maior tempo", worst) : `<div class="i-note">Nenhuma clínica com ${HIGH_VOLUME_MIN}+ consultas nesta especialidade.</div>`) +
+        `<button type="button" class="i-rkbtn" aria-expanded="false" data-n=" (${n})" onclick="toggleInfoRk(this)">▸ Ver clínicas (${n})</button>` +
+        `<div class="i-rkx">${R.map(c => rkRow(c, g, mx)).join("")}${cons}</div></div>`;
+    }).join("") + `</div>` : "";
   const fast = combos.slice().sort((a,b) => a.dias-b.dias).slice(0,5);
   const slow = combos.slice().sort((a,b) => b.dias-a.dias).slice(0,5);
 
@@ -2031,30 +2174,34 @@ function infoSecMediana(){
       ${med.length>1 ? `<p class="i-sub">Mediana por trimestre</p>${cols}` : ""}
     </div>
     <div>
-      ${withSla.length ? `<p class="i-sub">Clínicas por especialidade, frente à meta de dias<span class="i-hint">${escapeHtml(tLabel)}</span></p>${iStack([{v:okc.length,color:IC.ok,label:"Dentro da meta"},{v:mid.length,color:IC.warn,label:"Acima da meta"},{v:crit.length,color:IC.bad,label:"Crítico"}])}<div class="i-note"><b>Meta:</b> até ${SLA_PADRAO_MEDIANA.metaMax} dias entre a consulta e a 1ª cirurgia (Blefaroplastia: até ${SLA_BLEFAROPLASTIA_MEDIANA.metaMax}). <b>Crítico:</b> ${SLA_PADRAO_MEDIANA.criticoMin} dias ou mais (Blefaroplastia: ${SLA_BLEFAROPLASTIA_MEDIANA.criticoMin} ou mais). Entre os dois, acima da meta.</div>${semMeta?`<div class="i-note">${semMeta} ${plural(semMeta,"combinação","combinações")} sem meta definida (especialidades terciárias).</div>`:""}` : ""}
-      
+      ${withSla.length ? `<p class="i-sub">Clínicas por especialidade, frente à meta de dias<span class="i-hint">${escapeHtml(tLabel)}</span></p>${iStack([{v:okc.length,color:IC.ok,label:"Dentro da meta"},{v:mid.length,color:IC.warn,label:"Acima da meta"},{v:crit.length,color:IC.bad,label:"Crítico"}])}<div class="i-note"><b>Meta:</b> até ${SLA_PADRAO_MEDIANA.metaMax} dias entre a consulta e a 1ª cirurgia (Blefaroplastia: até ${SLA_BLEFAROPLASTIA_MEDIANA.metaMax}). <b>Crítico:</b> ${SLA_PADRAO_MEDIANA.criticoMin} dias ou mais (Blefaroplastia: ${SLA_BLEFAROPLASTIA_MEDIANA.criticoMin} ou mais). Entre os dois, acima da meta.</div>${semMeta?`<div class="i-note">${semMeta} ${plural(semMeta,"combinação","combinações")} sem meta definida (especialidades terciárias).</div>`:""}${perSpec}` : ""}
+
     </div>
   </div>${medSpecHtml}`;
 
   const actions = [];
   const relM = prev && prev.v ? (mb-prev.v)/prev.v*100 : 0, sevV = varSev(relM);   // piora relativa da mediana geral (5/10/15%)
-  const critP = crit.filter(c => DEFAULT_RANKING_SPECS.includes(c.especialidade)), critO = crit.filter(c => !DEFAULT_RANKING_SPECS.includes(c.especialidade));
+  // as ações só consideram clínicas relevantes (10+ consultas na especialidade, como nos destaques); as demais ficam de fora e entram só como contagem
+  const rel = c => !volFn || volFn(c.clinica, c.especialidade) >= HIGH_VOLUME_MIN;
+  const isPrim = c => DEFAULT_RANKING_SPECS.includes(c.especialidade);
+  const critP = crit.filter(c => isPrim(c) && rel(c)), critO = crit.filter(c => !isPrim(c) && rel(c)), midR = mid.filter(rel);
+  const foraRel = (a, b) => { const n = a.length - b.length; return n > 0 ? ` Ficam de fora ${n} ${plural(n,"combinação","combinações")} de clínicas com menos de ${HIGH_VOLUME_MIN} consultas na especialidade.` : ""; };
   const slowTxt = a => a.slice(0,3).map(c => `<b>${escapeHtml(c.label)}</b> (${cB(fmtDias(c.dias)+" dias","bad")})`).join("; ");
   const varTxt = prev ? ` A mediana geral foi de ${fmtDias(prev.v)} para ${fmtDias(mb)} dias (${cB(fmtRel(relM), relM > 0 ? "bad" : "good")}).` : "";
   if (critP.length || sevV > 0) actions.push({theme:"Mediana cirúrgica", owner:"CX e CS", sev:Math.max(critP.length ? 2 : 0, sevV), impact:critP.length + Math.max(0, relM),
     title: critP.length ? "Reduzir o tempo até a cirurgia nas combinações críticas" : "Entender por que a mediana até a cirurgia subiu",
-    why:(critP.length ? `${critP.length} ${plural(critP.length,"combinação crítica","combinações críticas")} nas especialidades primárias em ${escapeHtml(tLabel)}; com maior tempo: ${slowTxt(critP)}.` : "") + varTxt + " Paciente esperando para operar e receita represada para a clínica e para a operação.",
+    why:(critP.length ? `${critP.length} ${plural(critP.length,"combinação crítica","combinações críticas")} nas especialidades primárias em ${escapeHtml(tLabel)}, em clínicas com ${HIGH_VOLUME_MIN}+ consultas na especialidade; com maior tempo: ${slowTxt(critP)}.${foraRel(crit.filter(isPrim), critP)}` : "") + varTxt + " Paciente esperando para operar e receita represada para a clínica e para a operação.",
     curto:["CX contata as clínicas dessas combinações e localiza o gargalo (agenda cirúrgica, exames, aprovação)."],
     medio:["Acompanhar a mediana de cada uma no próximo trimestre e priorizar vagas cirúrgicas nas críticas."],
     cs:"Alinhar com o paciente, no agendamento, a expectativa de prazo até a cirurgia nessas praças."});
   if (critO.length) actions.push({theme:"Mediana cirúrgica", owner:"CX", sev:1, impact:critO.length,
     title:"Verificar as outras especialidades com mediana crítica",
-    why:`${critO.length} ${plural(critO.length,"combinação crítica","combinações críticas")} fora das especialidades primárias em ${escapeHtml(tLabel)}; com maior tempo: ${slowTxt(critO)}.`,
+    why:`${critO.length} ${plural(critO.length,"combinação crítica","combinações críticas")} fora das especialidades primárias em ${escapeHtml(tLabel)}, em clínicas com ${HIGH_VOLUME_MIN}+ consultas na especialidade; com maior tempo: ${slowTxt(critO)}.${foraRel(crit.filter(c => !isPrim(c)), critO)}`,
     curto:["CX avalia se elas pesam no resultado da clínica; se pesarem, tratá-las como as primárias."],
     medio:["Acompanhar a mediana delas no próximo trimestre."]});
-  if (mid.length) actions.push({theme:"Mediana cirúrgica", owner:"CX", sev:0, impact:mid.length,
+  if (midR.length) actions.push({theme:"Mediana cirúrgica", owner:"CX", sev:0, impact:midR.length,
     title:"Acompanhar as combinações acima da meta de dias",
-    why:`${mid.length} ${plural(mid.length,"combinação","combinações")} acima da meta de dias, ainda não críticas, em ${escapeHtml(tLabel)}.`,
+    why:`${midR.length} ${plural(midR.length,"combinação","combinações")} acima da meta de dias, ainda não críticas, em ${escapeHtml(tLabel)}, em clínicas com ${HIGH_VOLUME_MIN}+ consultas na especialidade.${foraRel(mid, midR)}`,
     curto:["CX acompanha essas combinações para não virarem críticas."],
     medio:["Se alguma se tornar crítica, tratá-la como as combinações críticas."]});
 
@@ -2082,7 +2229,7 @@ function infoSecIndicacoes(){
   const dTone = d===null || Math.abs(d)<=0.05 ? "neutral" : (d>0 ? "good" : "bad");
   const dTxt = d===null ? "" : `<b style="color:${toneColor(dTone)}">${fmtPP(d)}</b> vs. ${fmtPct(tri.prev.p)} nos 3 meses anteriores`;
 
-  let campHtml = "", niShare = 0, indShare = null;
+  let campHtml = "", origHtml = "", niShare = 0, indShare = null;
   if (camp){
     const entries = [...camp.map.entries()], tot = camp.totalComp;
     const ind = entries.filter(([k]) => isIndicacao(k)).reduce((s,[,v]) => s+v, 0);
@@ -2093,6 +2240,14 @@ function infoSecIndicacoes(){
     campHtml = `<p class="i-sub">De onde vieram os pacientes<span class="i-hint">comparecimentos por origem</span></p>` +
       iStack([seg(ind,IC.ok,"Indicação"), seg(out,IC.blue,"Outras origens"), seg(ni,IC.bad,"Não informado")]) +
       (ni ? `<div class="i-note">"Não informado" quer dizer que o campo Campanha ficou em branco no agendamento — não dá para saber de onde veio o paciente.</div>` : "");
+    // rodapé: quais são as "Outras origens" (todas as campanhas que não são indicação nem em branco), da maior para a menor
+    const outras = entries.filter(([k,v]) => !isIndicacao(k) && normKey(k) !== CHAVE_NAO_INFORMADO && v > 0).sort((a,b) => b[1]-a[1]);
+    if (outras.length){
+      const SHOW = 10, chip = ([k,v]) => `<span class="i-oc"><b>${escapeHtml(prettyName(k))}</b> ${fmtPct(v/tot*100)} · ${fmtInt(v)}</span>`;
+      const rest = outras.slice(SHOW);
+      origHtml = `<div class="i-orig"><b class="i-orig-h">Outras origens (${fmtPct(out/tot*100)} dos comparecimentos):</b> ${outras.slice(0,SHOW).map(chip).join("")}` +
+        (rest.length ? `<span class="i-ocr">${rest.map(chip).join("")}</span><span class="i-mw i-orig-m"><button type="button" class="i-mbtn" onclick="toggleInfoMais(this)">e mais ${rest.length} ${plural(rest.length,"origem","origens")}</button><span class="i-pop"><span class="i-pin"><span class="i-ph">Demais ${rest.length} ${plural(rest.length,"origem","origens")}</span>${rest.map(([k,v]) => `<span class="i-pr"><span>${escapeHtml(prettyName(k))}</span><b>${fmtPct(v/tot*100)} · ${fmtInt(v)}</b></span>`).join("")}</span></span></span>` : "") + `</div>`;
+    }
   }
   let cirHtml = "", cirD = null, cirLast = null;
   if (cir.length){
@@ -2107,7 +2262,7 @@ function infoSecIndicacoes(){
   if (hero) cells.push({w:"250px", h:hero});
   if (cols) cells.push({w:"1fr", h:`<div>${cols}</div>`});
   if (campHtml || cirHtml) cells.push({w:"1fr", h:`<div>${campHtml}${cirHtml}</div>`});
-  const body = `<div class="i-g" style="grid-template-columns:${cells.map(c => c.w).join(" ")}">${cells.map(c => c.h).join("")}</div>`;
+  const body = `<div class="i-g" style="grid-template-columns:${cells.map(c => c.w).join(" ")}">${cells.map(c => c.h).join("")}</div>${origHtml}`;
 
   const actions = [];
   const relI = tri && tri.prev && tri.prev.p ? (tri.prev.p - tri.cur.p)/tri.prev.p*100 : 0;   // piora relativa (%)
@@ -2162,21 +2317,42 @@ function infoSemaforo(){
   SUMMARY_THEMES.forEach((t,i) => {
     if (!t.has()) return;
     const r = safeSec(() => t.fn()); if (!r) return;
-    ["g","w","b"].forEach(k => r[k].filter(s => !LIST_RE.test(s)).forEach(s => cols[k].push({tag:(r.tags||{})[s] || TAGS[i], ti:i, o:cols[k].length, s, note:(r.notes||{})[s]})));
+    ["g","w","b"].forEach(k => r[k].filter(s => !LIST_RE.test(s)).forEach(s => cols[k].push({k, tag:(r.tags||{})[s] || TAGS[i], ti:i, o:cols[k].length, s, note:(r.notes||{})[s]})));
   });
   // frases que falam de "N combinações" ganham um asterisco; quais são vai na nota de rodapé
   const item = x => {
     let mark = "";
-    if (x.note){ const n = notes.length + 1; notes.push({n, ...x.note}); mark = `<sup class="i-sup">*${n}</sup>`; }
+    if (x.note){ const n = notes.length + 1; notes.push({n, k:x.k, ...x.note}); mark = `<sup class="i-sup">*${n}</sup>`; }
     return `<div class="i-sem-it"><span class="i-tag">${x.tag}</span>${iRich(x.s)}${mark}</div>`;
   };
   const col = (k, title, tone) => `<div class="i-sem-c t-${tone}"><div class="i-sem-h">${title}</div>` +
     (cols[k].length ? pick(cols[k]).map(item).join("") : '<div class="i-sem-none">Nada a registrar.</div>') + `</div>`;
   const grid = `<div class="i-sem">${col("g","Pontos positivos","good")}${col("w","Pontos de atenção","warn")}${col("b","Pontos negativos","bad")}</div>`;
-  const MAXN = 8;   // itens listados em cada nota (o resto vira "e mais N"); notas longas empurravam o semáforo para outra página
-  const fn = notes.length ? `<div class="i-fn">${notes.map(x => `<p><b>*${x.n}</b> ${escapeHtml(x.title)}: ${escapeHtml(x.items.slice(0,MAXN).join("; "))}${x.items.length>MAXN ? ` e mais ${x.items.length-MAXN}` : ""}.</p>`).join("")}</div>` : "";
-  const gloss = `<div class="i-note"><b>Para ler este relatório:</b> p.p. = pontos percentuais (diferença entre dois percentuais). Mediana = tempo típico: metade dos pacientes espera menos e metade espera mais. Tombado = consulta cancelada a pedido da clínica. Com desfecho = consulta em que o paciente compareceu ou faltou (as que aguardam retorno ficam fora do %). Especialidades primárias = ${escapeHtml(DEFAULT_RANKING_SPECS.map(prettyName).join(", "))}.</div>`;
-  return grid + fn + gloss;
+  const MAXN = 8;   // itens listados em cada cartão (o resto fica na janela de "e mais N"); notas longas empurravam o semáforo para outra página
+  const TONE = {g:"good", w:"warn", b:"bad"};
+  const parse = str => { const m = /^(.*) \(([^()]*)\)$/.exec(str) || [null, str, ""]; const lab = m[1], j = lab.lastIndexOf(" · ");
+    return {name: j < 0 ? lab : lab.slice(0, j), spec: j < 0 ? "" : lab.slice(j + 3), val: m[2]}; };
+  const row = str => { const r = parse(str); return `<div class="i-ni"><div><b>${escapeHtml(r.name)}</b><span>${escapeHtml(r.spec)}</span></div><em>${escapeHtml(r.val)}</em></div>`; };
+  const chip = str => { const r = parse(str); return `<span class="i-nch"><b>${escapeHtml(r.name)} · ${escapeHtml(r.val.replace(/ dias$/, "d"))}</b><span>${escapeHtml(r.spec.replace(" - mobilização saúde ocular", " (mobilização)"))}</span></span>`; };
+  const nCard = x => {
+    const tot = x.items.length, rest = x.items.slice(MAXN);
+    return `<div class="i-nt t-${TONE[x.k]}"><button type="button" class="i-nh" aria-expanded="false" onclick="toggleInfoNt(this)">` +
+      `<span class="i-nb">*${x.n}</span><span class="i-nm"><span class="a">${escapeHtml(x.title)}</span><span class="pv">${x.items.slice(0,3).map(chip).join("")}${tot > 3 ? `<span class="i-nch m">+${tot-3}</span>` : ""}</span></span>` +
+      `<span class="i-ncnt"><b>${tot}</b><span>${plural(tot,"combinação","combinações")}</span></span><span class="i-nchev" aria-hidden="true">▾</span></button>` +
+      `<div class="i-nx"><div class="i-ng">${x.items.slice(0,MAXN).map(row).join("")}</div>` +
+      (rest.length ? `<div class="i-mw"><button type="button" class="i-mbtn" onclick="toggleInfoMais(this)">e mais ${rest.length} ${plural(rest.length,"combinação","combinações")}</button><div class="i-pop"><div class="i-pin"><div class="i-ph">Demais ${rest.length} ${plural(rest.length,"combinação","combinações")}</div>${rest.map(row).join("")}</div></div></div>` : "") +
+      `</div></div>`;
+  };
+  const fn = notes.length ? `<div class="i-fn"><div class="i-fn-h">Detalhes por trás dos asteriscos</div>${notes.map(nCard).join("")}</div>` : "";
+  const gloss = `<div class="i-fn-h" style="margin-top:6px">Para ler este relatório</div><div class="i-gl">` +
+    `<div><b>p.p.</b><span>Pontos percentuais: diferença entre dois percentuais.</span></div>` +
+    `<div><b>Mediana</b><span>Tempo típico: metade dos pacientes espera menos e metade espera mais.</span></div>` +
+    `<div><b>Tombado</b><span>Consulta cancelada a pedido da clínica.</span></div>` +
+    `<div><b>Com desfecho</b><span>Paciente compareceu ou faltou. As que aguardam retorno ficam fora do %.</span></div>` +
+    `<div class="w"><b>Especialidades primárias</b><span>${escapeHtml(DEFAULT_RANKING_SPECS.map(prettyName).join(" · "))}</span></div></div>`;
+  // notas e glossário ficam atrás de um botão "Ver detalhes"; no PDF/PNG (.i-all-open) saem abertos
+  const lbl = notes.length ? "detalhes dos asteriscos e glossário" : "glossário";
+  return grid + `<div class="i-rod"><button type="button" class="i-rkbtn" aria-expanded="false" data-l="${lbl}" onclick="toggleInfoRod(this)">▸ Ver ${lbl}</button><div class="i-rodx">${fn}${gloss}</div></div>`;
 }
 
 function infoMissingText(){
@@ -2256,7 +2432,7 @@ function infoActionsHtml(all, num){
     <div class="i-take">${all.length ? "As cinco ações principais e as secundárias, da maior para a menor prioridade. O CX investiga o que já aconteceu e sinaliza ao CS o perfil de pacientes e a qualidade de agendamento que estão chegando de cada praça." : "Sem ações pendentes neste período."}</div>` +
     (all.length ? `<div class="i-acs">${mainHtml}</div>` + (sec.length ? `<p class="i-sub" style="margin:22px 0 10px">Ações secundárias<span class="i-hint">menor prioridade</span></p><div class="i-acs2">${secHtml}</div>` : "")
                 : `<div class="i-li t-good"><span>Nenhuma ação identificada. Manter o acompanhamento mensal.</span></div>`) +
-    `<div class="i-note" style="margin-top:14px">Gravidade: comparecimento pelas faixas de 70% e 60%; mediana e indicação pela piora relativa ao período anterior (a partir de ${VAR_ATENCAO}% atenção, ${VAR_RUIM}% ruim, acima de ${VAR_CRITICA}% crítica); tombamento acima de ${TOMBAMENTO_MAX}% por clínica (tombados ÷ cancelamentos da clínica). Queda de um único mês na indicação em cirurgias conta no máximo como atenção. Entre ações de mesma gravidade, a ordem é comparecimento, tempo até a cirurgia, cancelamentos e indicações; dentro do tema, vem primeiro a de maior impacto.</div></section>`;
+    `<div class="i-note" style="margin-top:14px">Gravidade: comparecimento pelas faixas de 70% e 60%; mediana e indicação pela piora relativa ao período anterior (a partir de ${VAR_ATENCAO}% atenção, ${VAR_RUIM}% ruim, acima de ${VAR_CRITICA}% crítica); tombamento acima de ${TOMBAMENTO_MAX}% por clínica (tombados ÷ cancelamentos da clínica). Queda de um único mês na indicação em cirurgias conta no máximo como atenção. Ações de mediana só consideram clínicas com ${HIGH_VOLUME_MIN}+ consultas na especialidade. Entre ações de mesma gravidade, a ordem é comparecimento, tempo até a cirurgia, cancelamentos e indicações; dentro do tema, vem primeiro a de maior impacto.</div></section>`;
 }
 
 function renderInfographic(){
@@ -2285,7 +2461,7 @@ function renderInfographic(){
        ${per ? `<div class="i-per">${per.de === per.ate ? "Consultas em " + per.de : "Consultas de " + per.de + " a " + per.ate} · data da consulta</div>` : ""}
        <div class="i-lead">Um retrato rápido da jornada do paciente: quem vem às consultas, quem cancela, quanto tempo leva até a cirurgia e de onde os pacientes vêm.</div></div>` +
     kpiHtml + `<div class="i-note i-legend"><b>Como ler as cores:</b> verde = comparecimento de 70% ou mais, ou tempo até a cirurgia dentro da meta · amarelo = 60% a 69%, ou acima da meta de dias · vermelho = abaixo de 60%, ou tempo crítico. Rankings de comparecimento: só clínicas com ${HIGH_VOLUME_MIN}+ consultas.</div>` + semHtml + secHtml + actHtml +
-    `<div class="i-foot"><span>Comparecimento: verde a partir de 70%, amarelo de 60% a 69%, vermelho abaixo de 60%. Rankings de comparecimento: só quem tem ${HIGH_VOLUME_MIN}+ consultas. Mediana avaliada no trimestre mais recente, contra a meta de dias de cada especialidade.</span><span style="white-space:nowrap">${today}</span></div>`;
+    `<div class="i-foot"><span>Comparecimento: verde a partir de 70%, amarelo de 60% a 69%, vermelho abaixo de 60%. Rankings por clínica: só quem tem ${HIGH_VOLUME_MIN}+ consultas. Especialidade e tipo de agendamento somam todas as clínicas e mostram o nº de consultas. Mediana avaliada no trimestre mais recente, contra a meta de dias de cada especialidade.</span><span style="white-space:nowrap">${today}</span></div>`;
   fitInfographic();
 }
 // escala o infográfico (largura fixa) para caber na tela; no download volta a 100%
@@ -2295,6 +2471,25 @@ function toggleInfoRk(btn){   // abre/fecha a lista de clínicas de uma especial
   btn.textContent = (open ? "▾ Ocultar clínicas" : "▸ Ver clínicas") + btn.dataset.n;
   fitInfographic();
 }
+function toggleInfoRod(btn){   // abre/fecha o bloco de notas (*1, *2…) e o glossário
+  const box = btn.closest(".i-rod"), open = box.classList.toggle("open");
+  btn.setAttribute("aria-expanded", String(open));
+  btn.textContent = (open ? "▾ Ocultar " : "▸ Ver ") + btn.dataset.l;
+  fitInfographic();
+}
+function toggleInfoOth(btn){   // abre/fecha a lista de outras especialidades (fora das primárias)
+  const box = btn.closest(".i-oth"), open = box.classList.toggle("open");
+  btn.setAttribute("aria-expanded", String(open));
+  btn.textContent = (open ? "▾ Ocultar outras especialidades" : "▸ Ver outras especialidades") + btn.dataset.n;
+  fitInfographic();
+}
+function toggleInfoNt(btn){   // abre/fecha o cartão de uma nota (*1, *2…)
+  const box = btn.closest(".i-nt"), open = box.classList.toggle("open");
+  btn.setAttribute("aria-expanded", String(open));
+  fitInfographic();
+}
+function toggleInfoMais(btn){ btn.parentNode.classList.toggle("on"); }   // "e mais N": também abre ao clicar (toque/teclado)
+document.addEventListener("click", e => { document.querySelectorAll(".i-mw.on").forEach(m => { if (!m.contains(e.target)) m.classList.remove("on"); }); });
 function fitInfographic(){
   const stage = document.getElementById("infoStage"), root = document.getElementById("infoRoot");
   if (stage.classList.contains("hidden")) return;
@@ -2322,8 +2517,8 @@ function infoUnits(root, maxH, fine){   // fine = true: toda seção pode quebra
     if (!(c.classList.contains("i-sec") && (fine || iv.bottom - iv.top > maxH))){ out.push(iv); return; }   // cabe numa página: não se divide
     const push = x => {   // listas de cartões e o bloco .i-row2 se dividem entre seus itens (um cartão nunca é cortado)
       if (x.classList.contains("i-acs") || x.classList.contains("i-acs2") || x.classList.contains("i-sp")) [...x.children].forEach(y => out.push(rel(y)));
-      else if (x.classList.contains("i-row2") || x.classList.contains("i-rk") || x.classList.contains("i-rkx")) [...x.children].forEach(push);   // .i-rk = uma especialidade do ranking: título, uma linha por clínica, consolidado
-      else out.push({...rel(x), glue:x.classList.contains("i-sec-h") || x.classList.contains("i-take") || x.classList.contains("i-sub")});
+      else if (x.classList.contains("i-row2") || x.classList.contains("i-rk") || x.classList.contains("i-rkx") || x.classList.contains("i-fn") || x.classList.contains("i-rod") || x.classList.contains("i-rodx")) [...x.children].forEach(push);   // .i-rk = uma especialidade do ranking: título, uma linha por clínica, consolidado
+      else out.push({...rel(x), glue:x.classList.contains("i-sec-h") || x.classList.contains("i-take") || x.classList.contains("i-sub") || x.classList.contains("i-fn-h")});
     };
     [...c.children].forEach(push);
   });
@@ -2373,7 +2568,7 @@ function infoPlanPages(root){
   return {pages, forced};
 }
 // confere, pela posição, que nenhum elemento gráfico atravessa uma quebra de página
-const PDF_GRAPHIC_SEL = "svg,.i-donut,.i-stack,.i-cols,.i-brow,.i-li,.i-li2,.i-spc,.i-rkr,.i-rkc,.i-rkt,.i-rkbtn,.i-kpi,.i-sem-c,.i-sem-it,.i-ac,.i-ac2,.i-hero,.i-trio,.i-mini-it,.i-leg,.i-fn p,.i-head,.i-foot,.i-st,.i-note,.i-sec-h,.i-take";
+const PDF_GRAPHIC_SEL = "svg,.i-donut,.i-stack,.i-cols,.i-brow,.i-li,.i-li2,.i-spc,.i-rkr,.i-rkc,.i-rkt,.i-rkbtn,.i-kpi,.i-sem-c,.i-sem-it,.i-ac,.i-ac2,.i-hero,.i-trio,.i-mini-it,.i-leg,.i-nt,.i-gl > div,.i-fn-h,.i-head,.i-foot,.i-st,.i-note,.i-sec-h,.i-take";
 function infoVerifyPlan(root, plan){
   const rr = root.getBoundingClientRect(), k = rr.width / root.offsetWidth || 1, bad = [];
   const breaks = plan.pages.slice(0,-1).map(p => p.e);
@@ -2685,7 +2880,8 @@ function saveSnapshot(kind){
    - O período e o rótulo vêm de DENTRO do arquivo; ordem cronológica pela data da consulta.
    - Bloqueia arquivo repetido (mesmo período) e de outro formato; avisa períodos sobrepostos
      ou sem data. Indicador que um arquivo não tem aparece como "—" (nunca como zero).
-   - Rankings de especialidade/tipo/clínica: só com 10+ consultas no período (HIGH_VOLUME_MIN).
+   - Ranking por clínica: só com 10+ consultas no período (HIGH_VOLUME_MIN). Especialidade e tipo
+     (consolidados, somam todas as clínicas) entram sem corte, com o nº de consultas ao lado.
    - Cores: comparecimento/recuperação/mediana pelas faixas já definidas; variação pela regra
      5/10/15% (piora relativa). Contagens (consultas, faltas) ficam sem cor: dependem do volume.
    ========================================================================= */
@@ -2765,8 +2961,8 @@ const CMP_IND = [
   {label:"Aguardando retorno", unit:"n", hib:null, fmt:fmtInt, get:s => s.comparecimento ? s.comparecimento.aguardando : null},
   {label:"Cancelamentos (total)", unit:"n", hib:false, fmt:fmtInt, get:s => s.cancelamentos ? s.cancelamentos.total : null},
   {label:"Tombados pela clínica (% dos cancelamentos)", unit:"pct", hib:false, fmt:fmtPct, get:s => s.cancelamentos && s.cancelamentos.total > 0 ? s.cancelamentos.tombados/s.cancelamentos.total*100 : null},
-  {label:"Reagendados e convertidos (% dos cancelamentos)", unit:"pct", hib:true, fmt:fmtPct, vcls:recConvTone, get:s => s.recuperacao ? s.recuperacao.pctConversao : null},
-  {label:"Perdidos (% dos cancelamentos)", unit:"pct", hib:false, fmt:fmtPct, vcls:recPerdTone, get:s => s.recuperacao ? s.recuperacao.pctPerdidos : null},
+  {label:"Pediram reagendamento e reagendaram (% de conversão)", unit:"pct", hib:true, fmt:fmtPct, vcls:recConvTone, get:s => s.recuperacao ? s.recuperacao.pctConversao : null},
+  {label:"Perdidos: cancelaram e não agendaram mais (% dos cancelamentos)", unit:"pct", hib:false, fmt:fmtPct, vcls:recPerdTone, get:s => s.recuperacao ? s.recuperacao.pctPerdidos : null},
   {label:"Mediana geral até a cirurgia", unit:"dias", hib:false, fmt:v => fmtDias(v) + " dias", vcls:v => slaTier(v), get:s => s.mediana ? s.mediana.geral : null},
   {label:"Indicação em consultas (média dos últimos 3 meses)", unit:"pct", hib:true, fmt:fmtPct, get:s => s.indicacao ? s.indicacao.media3m : null},
   {label:"Indicação nas 1ªs cirurgias (último mês da planilha)", unit:"pct", hib:true, fmt:fmtPct, get:s => s.indicacao && s.indicacao.cirurgias.length ? s.indicacao.cirurgias[s.indicacao.cirurgias.length-1].pct : null},
@@ -2778,18 +2974,20 @@ function cmpGeneralRows(){
 }
 
 // tabela por recorte (especialidade, tipo, clínica): % de comparecimento, só com 10+ consultas
-function cmpDimVal(s, field, keyFn, key){
+function cmpDimVal(s, field, keyFn, key, consolidado){   // consolidado (especialidade/tipo): sem corte de volume, o nº de consultas aparece na célula
   const e = cmpMap(s, field, keyFn).get(key);
   if (!e) return null;
-  return {v:cmpTot(e) >= HIGH_VOLUME_MIN ? cmpPct(e) : null, low:cmpTot(e) < HIGH_VOLUME_MIN};
+  const min = consolidado ? 0 : HIGH_VOLUME_MIN, n = cmpTot(e);
+  return {v:n >= min ? cmpPct(e) : null, low:n < min, n};
 }
-function cmpDimRow(label, vals){
+function cmpDimRow(label, vals, showN){
+  const nTxt = x => showN && x && x.n != null ? `<div class="cmp-d" style="color:var(--muted);font-weight:500">${fmtInt(x.n)} ${plural(x.n,"consulta","consultas")}</div>` : "";
   return `<tr><td>${label}</td>${vals.map((x,i) => {
-    if (x && okNum(x.v)){ const p = i ? vals[i-1] : null; return cmpCell(x.v, fmtPct, statusOf(x.v), p && okNum(p.v) ? cmpDelta(x.v, p.v, true, "pct") : ""); }
+    if (x && okNum(x.v)){ const p = i ? vals[i-1] : null; return cmpCell(x.v, fmtPct, statusOf(x.v), (p && okNum(p.v) ? cmpDelta(x.v, p.v, true, "pct") : "") + nTxt(x)); }
     return `<td class="cmp-na">—${x && x.low ? `<div class="cmp-d">menos de ${HIGH_VOLUME_MIN} consultas</div>` : ""}</td>`; }).join("")}</tr>`;
 }
 function cmpDimRows(field, keyFn, keys, labelFn){
-  return keys.map(k => ({k, vals:CMP.map(s => cmpDimVal(s, field, keyFn, k))})).filter(r => r.vals.some(x => x && okNum(x.v))).map(r => cmpDimRow(escapeHtml(labelFn(r.k)), r.vals));
+  return keys.map(k => ({k, vals:CMP.map(s => cmpDimVal(s, field, keyFn, k, true))})).filter(r => r.vals.some(x => x && okNum(x.v))).map(r => cmpDimRow(escapeHtml(labelFn(r.k)), r.vals, true));
 }
 const cmpKeys = (field, keyFn) => [...new Set(CMP.flatMap(s => (s[field]||[]).map(keyFn)))];
 
@@ -2857,12 +3055,12 @@ function renderCompare(){
   const prim = specKeys.filter(k => DEFAULT_RANKING_SPECS.includes(k)), outras = specKeys.filter(k => !DEFAULT_RANKING_SPECS.includes(k));
   const spRows = ks => cmpDimRows("porEspecialidade", e => e.k, ks, prettyName);
   const outrasRows = spRows(outras);
-  html += cmpSec("Comparecimento por especialidade", `Só períodos com ${HIGH_VOLUME_MIN} ou mais consultas na especialidade; abaixo disso aparece "—"`,
+  html += cmpSec("Comparecimento por especialidade", "Soma de todas as clínicas; o número de consultas aparece embaixo de cada percentual",
     cmpTable(cmpHead("Especialidade"), spRows(prim)) + (outrasRows.length ? `<details class="cmp-det"><summary>Outras especialidades (${outrasRows.length})</summary>${cmpTable(cmpHead("Especialidade"), outrasRows)}</details>` : ""));
 
   const tipoKeys = cmpKeys("porTipo", e => e.k).sort((a,b) => prettyName(a).localeCompare(prettyName(b)));
   const tipoRows = cmpDimRows("porTipo", e => e.k, tipoKeys, prettyName);
-  if (tipoRows.length) html += cmpSec("Comparecimento por tipo de agendamento", `Só períodos com ${HIGH_VOLUME_MIN} ou mais consultas no tipo`, cmpTable(cmpHead("Tipo de agendamento"), tipoRows));
+  if (tipoRows.length) html += cmpSec("Comparecimento por tipo de agendamento", "Soma de todas as clínicas; o número de consultas aparece embaixo de cada percentual", cmpTable(cmpHead("Tipo de agendamento"), tipoRows));
 
   const clin = cmpClinicRows();
   if (clin.length){
